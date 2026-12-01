@@ -1,0 +1,219 @@
+/* =====================================================================
+   Site · estilos (base: painel.css do dashboard do servidor)
+   Só classes novas em cima dos tokens do Brasa (brasa/base.css).
+   ===================================================================== */
+
+[hidden] { display: none !important; }
+
+/* ---------- Fundo em pixel art ---------- */
+.fundo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+.fundo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, var(--cor-fundo) 40%, transparent);
+}
+[data-fundo="nao"] .fundo { display: none; }
+
+/* Com o fundo ligado, as caixas ficam translúcidas e desfocam o que está
+   atrás, nas mesmas proporções do dashboard antigo (véu de 40%, caixas
+   em torno de 40% com desfoque de 10px). Sem fundo, volta ao Brasa opaco. */
+[data-fundo="sim"] main .cartao {
+  background: color-mix(in oklab, var(--cor-superficie-1) 45%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+[data-fundo="sim"] main .cartao-interativo:hover,
+[data-fundo="sim"] main .projeto:has(.projeto-link:hover) {
+  background: color-mix(in oklab, var(--cor-superficie-2) 65%, transparent);
+}
+[data-fundo="sim"] .cabecalho {
+  background: color-mix(in oklab, var(--cor-fundo) 70%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* ---------- Estrutura ---------- */
+main.container { padding-block: var(--e-6) var(--e-8); }
+
+.acoes { --espaco: var(--e-1); }
+
+.painel-cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-3) var(--e-5);
+  margin-bottom: var(--e-5);
+}
+.painel-cabecalho h1 { font-size: var(--t-h1); margin-right: auto; }
+
+[data-aviso]:not(:empty) { margin-bottom: var(--e-5); }
+
+.busca { position: relative; width: min(22rem, 100%); }
+.busca .icone {
+  position: absolute;
+  left: var(--e-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--cor-texto-3);
+  pointer-events: none;
+}
+.busca .campo { padding-left: 2.5rem; }
+
+.miniatura {
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  border-radius: var(--raio);
+  background: var(--cor-superficie-2);
+  box-shadow: var(--sombra-afundado);
+  font-family: var(--fonte-texto);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--cor-acento-texto);
+  line-height: 1;
+}
+.miniatura img { width: 2rem; height: 2rem; object-fit: contain; }
+
+.etiquetas { display: flex; flex-wrap: wrap; gap: var(--e-1); margin-top: var(--e-3); }
+
+/* ---------- Projetos ---------- */
+.projetos { --minimo: 19rem; }
+
+.projeto { position: relative; display: grid; gap: var(--e-3); align-content: start; padding: var(--e-4) var(--e-5) var(--e-5); }
+.projeto-topo { display: flex; align-items: center; gap: var(--e-3); }
+.projeto h3 { font-size: var(--t-h4); min-width: 0; }
+.projeto-link { color: var(--cor-texto); text-decoration: none; }
+.projeto-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.projeto-link:hover { text-decoration: none; }
+.projeto-link:focus-visible { outline: none; }
+.projeto:has(.projeto-link) { box-shadow: var(--sombra-relevo); transition: background-color var(--duracao-rapida), border-color var(--duracao-rapida); }
+.projeto:has(.projeto-link:hover) { background: var(--cor-superficie-2); border-color: var(--cor-borda-forte); }
+.projeto:has(.projeto-link:focus-visible) { outline: 2px solid var(--cor-acento); outline-offset: 2px; }
+.projeto-topo > [data-estado-de] { margin-left: auto; }
+
+.projeto-descricao {
+  font-family: var(--fonte-texto);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--cor-texto-2);
+}
+.projeto .etiquetas { margin-top: 0; }
+.projeto-rodape { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: var(--e-2); align-items: center; }
+.projeto-rodape .botao { --controle: 2rem; padding-inline: var(--e-3); font-size: var(--t-pequeno); }
+.projeto-rodape .botao .icone { font-size: 1.05rem; }
+.projeto-sem-link { font-size: var(--t-pequeno); color: var(--cor-texto-3); }
+
+/* ---------- Favoritos ---------- */
+.favoritos { columns: 1; column-gap: var(--e-5); }
+@media (min-width: 40rem) { .favoritos { columns: 2; } }
+@media (min-width: 66rem) { .favoritos { columns: 3; } }
+@media (min-width: 100rem) { .favoritos { columns: 4; } }
+.favoritos > .vazio { column-span: all; }
+
+.categoria {
+  break-inside: avoid;
+  margin-bottom: var(--e-5);
+  padding: var(--e-4) var(--e-4) var(--e-3);
+}
+.categoria > h2 { font-size: var(--t-h3); margin-bottom: var(--e-3); }
+
+.lista-fav + .lista-fav { margin-top: var(--e-4); }
+.lista-fav-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-2);
+  padding-bottom: var(--e-1);
+  margin-bottom: var(--e-1);
+  border-bottom: 1px solid var(--cor-borda);
+}
+.lista-fav-topo h3 {
+  font-family: var(--fonte-interface);
+  font-size: var(--t-interface);
+  font-weight: 600;
+  color: var(--cor-acento-texto);
+}
+.lista-fav-topo .botao { --controle: 1.875rem; }
+.lista-fav-topo .botao .icone { font-size: 1.05rem; }
+
+.fav {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  gap: var(--e-3);
+  align-items: center;
+  padding: var(--e-2);
+  margin-inline: calc(-1 * var(--e-2));
+  border-radius: var(--raio);
+  color: var(--cor-texto);
+  text-decoration: none;
+  transition: background-color var(--duracao-rapida);
+}
+.fav:hover { background: var(--cor-realce); text-decoration: none; }
+.fav img { width: 1rem; height: 1rem; border-radius: 3px; }
+.fav-titulo { display: block; font-weight: 500; }
+.fav-tags { display: block; font-size: var(--t-pequeno); color: var(--cor-texto-3); }
+
+/* ---------- Início: apresentação + contatos ---------- */
+.inicio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 22rem);
+  gap: var(--e-6);
+  align-items: start;
+}
+@media (max-width: 64rem) { .inicio { grid-template-columns: minmax(0, 1fr); } }
+
+.apresentacao { display: grid; gap: var(--e-4); padding: var(--e-6); }
+.apresentacao h1 { font-size: var(--t-h1); line-height: 1.1; }
+.apresentacao p:not(.sobretitulo) {
+  font-family: var(--fonte-texto);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--cor-texto-2);
+  max-width: 62ch;
+}
+.sobretitulo { color: var(--cor-acento-texto); font-weight: 600; margin-bottom: calc(-1 * var(--e-3)); }
+.apresentacao-acoes { --espaco: var(--e-2); flex-wrap: wrap; margin-top: var(--e-2); }
+
+.contatos { display: grid; gap: var(--e-3); padding: var(--e-4); }
+.contatos h2 { font-size: var(--t-h3); }
+.contatos .lista-item > .icone:last-child { color: var(--cor-texto-3); font-size: 1.1rem; }
+
+/* ---------- Meus projetos: grupos ---------- */
+.grupo-projetos + .grupo-projetos { margin-top: var(--e-7); }
+.grupo-titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  font-size: var(--t-h3);
+  margin-bottom: var(--e-2);
+}
+.grupo-titulo .icone { color: var(--cor-acento-repouso); }
+.grupo-texto { color: var(--cor-texto-2); margin-bottom: var(--e-4); max-width: 70ch; }
+.grupo-projetos > .grade { margin-top: var(--e-4); }
+.miniatura .icone { font-size: 1.5rem; color: var(--cor-acento-texto); }
+
+/* ---------- Configurações ---------- */
+.dialogo-config { width: min(40rem, 100% - 2rem); max-height: min(44rem, 100dvh - 2rem); overflow-y: auto; }
+.dialogo-topo { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); }
+.dialogo-topo h2 { font-size: var(--t-h3); }
+.dialogo-config .lista-rotulo:first-of-type { margin-top: var(--e-3); }
+.config-linha { display: grid; gap: var(--e-3); padding: var(--e-4); }
+.config-linha + .config-linha { border-top: 1px solid var(--cor-borda); }
+@media (min-width: 40rem) {
+  .config-linha { grid-template-columns: 10rem minmax(0, 1fr); align-items: center; }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 40rem) {
+  .painel-cabecalho h1 { font-size: var(--t-h2); }
+  .busca { width: 100%; }
+}

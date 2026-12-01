@@ -1,47 +1,210 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-
+<html lang="pt-BR" data-paleta="sobria">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Site do André</title>
-    <link rel="icon" type="image/x-icon" href="./assets/spouting-whale.svg">
-    <link rel="stylesheet" type="text/css" href="./styles/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>André de Campos</title>
+<meta name="description" content="André de Campos: apresentação, contatos, projetos e favoritos.">
+<link rel="icon" type="image/svg+xml" href="imagens/spouting-whale.svg">
+<link rel="stylesheet" href="brasa/base.css">
+<script src="brasa/base.js"></script>
+<link rel="stylesheet" href="painel.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js" defer></script>
+<script src="app.js" defer></script>
 </head>
-
 <body>
-    <header class="header">
-        <nav class="navigation_box">
-            <a class="navigation_link" href="index.html">Home</a>
-            <a class="navigation_link" href="bookmarks.html">Bookmarks</a>
-            <a class="navigation_link" href="future.html"> Projeto Futuro</a>
-        </nav>
-    </header>
-    
-    <main class="container_main">
-        <img class="section_1_image" src="assets/quebrar_codigos.png" alt="Placeholder">
-        <section class="section_1 ">
-            <h1 class="section_1_title"> Me pareceu certo ter um título aqui, mas não tenho ideia do que escrever =P </h1>
-            <p class="section_1_text">Olá! Sou André de Campos. Este é o site que estou criando para aprender HTML, CSS, Flexbox e outras ferramentas. Meu objetivo é fazer uma página de contatos, uma com favoritos e outra com algum projeto ainda a ser decidido.</p>
-            <div class="section_1_links_box">
-                <a class="section_1_link_button"  href="mailto:andredecampos.ac@gmail.com"> <i class="fa-solid fa-envelope"></i> Email </a>
-                <a class="section_1_link_button"  href="https://github.com/AndrExAgris"> <i class="fa-brands fa-github"></i> Github</a>
-                <a class="section_1_link_button"  href="https://www.linkedin.com/in/andre-de-campos/"> <i class="fa-brands fa-linkedin"></i> Likedin</a>
-                <a class="section_1_link_button"  href="https://t.me/andrexagris"> <i class="fa-brands fa-telegram"></i> Telegram</a>
-                <a class="section_1_link_button"  href="https://steamcommunity.com/profiles/76561198366406763/"> <i class="fa-brands fa-steam"></i> Steam</a>
-                <a class="section_1_link_button"  href="https://nubank.com.br/cobrar/2ppat/67b14ef4-2eb2-4b8d-aa65-15181ebe907f"> <i class="fa-brands fa-pix"></i> Pix</a>
-            </div>
-        </section>
-    </main>
+<a class="pular-conteudo botao" href="#conteudo">Ir para o conteúdo</a>
+<div class="fundo" aria-hidden="true"></div>
 
-    <footer class="footer">
-        <p>Feito por André de Campos</p>
-    </footer>
+<header class="cabecalho">
+  <div class="cabecalho-conteudo container-total">
+    <a class="marca" href="#inicio">
+      <span class="icone icone-cheio" aria-hidden="true">dashboard</span>
+      <span>André de Campos</span>
+    </a>
+    <nav class="nav-topo rolagem-x" aria-label="Seções">
+      <a class="nav-item" href="#inicio" data-aba="inicio"><span class="icone" aria-hidden="true">person</span> Início</a>
+      <a class="nav-item" href="#projetos" data-aba="projetos"><span class="icone" aria-hidden="true">construction</span> Meus projetos</a>
+      <a class="nav-item" href="#favoritos" data-aba="favoritos"><span class="icone" aria-hidden="true">bookmarks</span> Favoritos</a>
+    </nav>
+    <div class="linha empurra acoes">
+      <button class="botao botao-fantasma botao-icone" type="button" data-abrir-config aria-label="Configurações">
+        <span class="icone" aria-hidden="true">tune</span>
+      </button>
+    </div>
+  </div>
+</header>
 
-    <script src="script.js"></script>
+<main class="container" id="conteudo">
+
+  <!-- Início: apresentação + contatos -->
+  <section data-painel="inicio" aria-labelledby="t-inicio">
+    <div class="inicio">
+      <article class="cartao apresentacao">
+        <p class="sobretitulo">Olá! Eu sou o</p>
+        <h1 id="t-inicio">André de Campos</h1>
+        <p>Estudo Ciência da Computação na UDESC, em Joinville, e gosto de construir as ferramentas que eu mesmo uso no dia a dia.</p>
+        <p>Faço apps Android, jogos e pequenos projetos web, quase tudo em português e com código aberto. Muita coisa roda num servidor que mantenho em casa: recomendadores de filmes, livros, animes e jogos, um simulador de mundos para RPG e o painel de onde esta página nasceu.</p>
+        <p>Esta é a versão pública desse painel: dá para ver os meus projetos, falar comigo e usar os meus favoritos de qualquer lugar.</p>
+        <div class="linha apresentacao-acoes">
+          <a class="botao botao-primario" href="#projetos"><span class="icone" aria-hidden="true">construction</span> Ver os projetos</a>
+          <a class="botao" href="https://github.com/AndrExAgris" target="_blank" rel="noopener noreferrer"><span class="icone" aria-hidden="true">code</span> GitHub</a>
+        </div>
+      </article>
+
+      <aside class="cartao contatos" aria-labelledby="t-contatos">
+        <h2 id="t-contatos">Contatos</h2>
+        <ul class="lista">
+          <li><a class="lista-item" href="mailto:andredecampos.ac@gmail.com"><span class="icone" aria-hidden="true">mail</span><span class="lista-texto"><span class="lista-titulo">E-mail</span><span class="lista-descricao">andredecampos.ac@gmail.com</span></span><span></span></a></li>
+          <li><a class="lista-item" href="https://github.com/AndrExAgris" target="_blank" rel="noopener noreferrer"><span class="icone" aria-hidden="true">code</span><span class="lista-texto"><span class="lista-titulo">GitHub</span><span class="lista-descricao">AndrExAgris</span></span><span class="icone" aria-hidden="true">open_in_new</span></a></li>
+          <li><a class="lista-item" href="https://www.linkedin.com/in/andre-de-campos/" target="_blank" rel="noopener noreferrer"><span class="icone" aria-hidden="true">work</span><span class="lista-texto"><span class="lista-titulo">LinkedIn</span><span class="lista-descricao">andre-de-campos</span></span><span class="icone" aria-hidden="true">open_in_new</span></a></li>
+          <li><a class="lista-item" href="https://t.me/andrexagris" target="_blank" rel="noopener noreferrer"><span class="icone" aria-hidden="true">send</span><span class="lista-texto"><span class="lista-titulo">Telegram</span><span class="lista-descricao">@andrexagris</span></span><span class="icone" aria-hidden="true">open_in_new</span></a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Meus projetos -->
+  <section data-painel="projetos" aria-labelledby="t-projetos" hidden>
+    <div class="painel-cabecalho">
+      <h1 id="t-projetos">Meus projetos</h1>
+    </div>
+
+    <div class="grupo-projetos">
+      <h2 class="grupo-titulo"><span class="icone" aria-hidden="true">phone_android</span> Apps Android</h2>
+      <p class="grupo-texto">Instalados e atualizados pelo <a href="https://github.com/ImranR98/Obtainium" target="_blank" rel="noopener noreferrer">Obtainium</a>: é só colar o endereço do repositório no app. O APK assinado também fica nas releases de cada um.</p>
+      <div class="grade projetos">
+        <article class="cartao projeto">
+          <div class="projeto-topo"><span class="miniatura" aria-hidden="true">🧰</span><h3>Ferramentas</h3></div>
+          <p class="projeto-descricao">Mais de cem ferramentas que usam os sensores, rádios e APIs do próprio celular: bateria, internet, NFC, medição, som, câmera e muito mais. Sem rastreadores.</p>
+          <div class="etiquetas"><span class="etiqueta">Kotlin</span><span class="etiqueta">Compose</span><span class="etiqueta">Android</span></div>
+          <div class="projeto-rodape">
+            <a class="botao botao-fantasma" href="https://github.com/AndrExAgris/KitFerramentasMobile" target="_blank" rel="noopener noreferrer"><span class="icone" aria-hidden="true">code</span> Código</a>
+            <a class="botao botao-fantasma" href="https://github.com/AndrExAgris/KitFerramentasMobile/releases/latest" target="_blank" rel="noopener noreferrer"><span class="icone" aria-hidden="true">download</span> Baixar APK</a>
+          </div>
+        </article>
+        <article class="cartao projeto">
+          <div class="projeto-topo"><span class="miniatura" aria-hidden="true">🎲</span><h3>Minijogos</h3></div>
+          <p class="projeto-descricao">Minijogos clássicos em português (Minas, Sudoku, paciência, xadrez, jogos em grupo...), para jogar sozinho ou a dois no mesmo aparelho, sem internet.</p>
+          <div class="etiquetas"><span class="etiqueta">Svelte</span><span class="etiqueta">Capacitor</span><span class="etiqueta">Android</span></div>
+          <div class="projeto-rodape">
+            <a class="botao botao-fantasma" href="https://github.com/AndrExAgris/JogosMobile" target="_blank" rel="noopener noreferrer"><span class="icone" aria-hidden="true">code</span> Código</a>
+            <a class="botao botao-fantasma" href="https://github.com/AndrExAgris/JogosMobile/releases/latest" target="_blank" rel="noopener noreferrer"><span class="icone" aria-hidden="true">download</span> Baixar APK</a>
+          </div>
+        </article>
+        <article class="cartao projeto">
+          <div class="projeto-topo"><span class="miniatura" aria-hidden="true">♟️</span><h3>Assistente de Tabuleiro</h3></div>
+          <p class="projeto-descricao">App Android para ajudar nas partidas de jogos de tabuleiro.</p>
+          <div class="etiquetas"><span class="etiqueta">boardgames</span><span class="etiqueta">Android</span></div>
+          <div class="projeto-rodape">
+            <a class="botao botao-fantasma" href="https://github.com/AndrExAgris/AssistenteTabuleiro" target="_blank" rel="noopener noreferrer"><span class="icone" aria-hidden="true">code</span> Código</a>
+            <a class="botao botao-fantasma" href="https://github.com/AndrExAgris/AssistenteTabuleiro/releases/latest" target="_blank" rel="noopener noreferrer"><span class="icone" aria-hidden="true">download</span> Baixar APK</a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="grupo-projetos">
+      <h2 class="grupo-titulo"><span class="icone" aria-hidden="true">public</span> Na web</h2>
+      <p class="grupo-texto">Abrem direto no navegador, de qualquer lugar.</p>
+      <div class="grade projetos">
+        <article class="cartao projeto">
+          <div class="projeto-topo"><span class="miniatura" aria-hidden="true">🎲</span><h3><a class="projeto-link" href="https://andrexagris.github.io/JogosMobile/" target="_blank" rel="noopener noreferrer">Minijogos no navegador</a></h3></div>
+          <p class="projeto-descricao">Os mesmos minijogos do app, como site. Pode ser instalado pelo navegador (PWA) e funciona offline depois da primeira visita.</p>
+          <div class="etiquetas"><span class="etiqueta">PWA</span><span class="etiqueta">GitHub Pages</span></div>
+          <div class="projeto-rodape">
+            <a class="botao botao-fantasma" href="https://github.com/AndrExAgris/JogosMobile" target="_blank" rel="noopener noreferrer"><span class="icone" aria-hidden="true">code</span> Código</a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="grupo-projetos">
+      <h2 class="grupo-titulo"><span class="icone" aria-hidden="true">dns</span> No servidor de casa</h2>
+      <div class="grade projetos">
+        <article class="cartao projeto">
+          <div class="projeto-topo"><span class="miniatura" aria-hidden="true">📁</span><h3>Projetos</h3></div>
+          <p class="projeto-descricao">Onde ficam os meus projetos web pequenos ou simples, que não valem um repositório próprio: os recomendadores de animes e mangás, filmes, livros e jogos da Steam, e uma ferramenta de mercado para o Albion Online. Quando algum cresce, ganha um repositório só dele.</p>
+          <div class="etiquetas"><span class="etiqueta">recomendadores</span><span class="etiqueta">web</span></div>
+        </article>
+        <article class="cartao projeto aviso-servidor">
+          <div class="projeto-topo"><span class="miniatura"><span class="icone" aria-hidden="true">lock</span></span><h3>O resto roda em casa</h3></div>
+          <p class="projeto-descricao">Os outros projetos (os da pasta Projetos, o simulador de mundos, o painel do servidor e mais alguns) rodam no meu servidor interno. O código está no meu GitHub, mas eles não ficam abertos para acesso de fora.</p>
+          <div class="projeto-rodape">
+            <a class="botao botao-fantasma" href="https://github.com/AndrExAgris?tab=repositories" target="_blank" rel="noopener noreferrer"><span class="icone" aria-hidden="true">code</span> Repositórios</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Favoritos (os mesmos do painel do servidor: dados/bookmarks.yaml) -->
+  <section data-painel="favoritos" aria-labelledby="t-favoritos" hidden>
+    <div class="painel-cabecalho">
+      <h1 id="t-favoritos">Favoritos</h1>
+      <label class="busca">
+        <span class="so-leitor">Buscar favoritos</span>
+        <span class="icone" aria-hidden="true">search</span>
+        <input class="campo" type="search" placeholder="Buscar por título, tag ou categoria" data-busca="favoritos" autocomplete="off">
+      </label>
+    </div>
+    <div data-aviso="favoritos"></div>
+    <div class="favoritos" data-lista-favoritos aria-busy="true"></div>
+  </section>
+
+</main>
+
+<!-- Configurações: a mesma tela do painel do servidor -->
+<dialog class="dialogo dialogo-config" data-config aria-labelledby="t-config">
+  <div class="dialogo-topo">
+    <h2 id="t-config">Configurações</h2>
+    <button class="botao botao-fantasma botao-icone" type="button" data-fechar-config aria-label="Fechar">
+      <span class="icone" aria-hidden="true">close</span>
+    </button>
+  </div>
+
+  <h3 class="lista-rotulo">Aparência</h3>
+  <div class="lista">
+    <div class="config-linha">
+      <span class="rotulo" id="r-tema">Tema</span>
+      <div class="segmentado" role="radiogroup" aria-labelledby="r-tema">
+        <label><input type="radio" name="tema" value="escuro" data-pref="tema"><span><span class="icone" aria-hidden="true">dark_mode</span> Escuro</span></label>
+        <label><input type="radio" name="tema" value="claro" data-pref="tema"><span><span class="icone" aria-hidden="true">light_mode</span> Claro</span></label>
+        <label><input type="radio" name="tema" value="sistema" data-pref="tema"><span><span class="icone" aria-hidden="true">contrast</span> Sistema</span></label>
+      </div>
+    </div>
+    <div class="config-linha">
+      <span class="rotulo" id="r-paleta">Paleta</span>
+      <div class="segmentado" role="radiogroup" aria-labelledby="r-paleta">
+        <label><input type="radio" name="paleta" value="sobria" data-pref="paleta"><span>Sóbria</span></label>
+        <label><input type="radio" name="paleta" value="mare" data-pref="paleta"><span>Maré</span></label>
+        <label><input type="radio" name="paleta" value="ametista" data-pref="paleta"><span>Ametista</span></label>
+      </div>
+    </div>
+    <div class="config-linha">
+      <span class="rotulo" id="r-dens">Densidade</span>
+      <div class="segmentado" role="radiogroup" aria-labelledby="r-dens">
+        <label><input type="radio" name="densidade" value="compacta" data-pref="densidade"><span>Compacta</span></label>
+        <label><input type="radio" name="densidade" value="normal" data-pref="densidade"><span>Normal</span></label>
+        <label><input type="radio" name="densidade" value="arejada" data-pref="densidade"><span>Arejada</span></label>
+      </div>
+    </div>
+    <div class="config-linha">
+      <span class="rotulo" id="r-fonte">Tamanho do texto</span>
+      <div class="segmentado" role="radiogroup" aria-labelledby="r-fonte">
+        <label><input type="radio" name="fonte" value="p" data-pref="fonte"><span>Menor</span></label>
+        <label><input type="radio" name="fonte" value="m" data-pref="fonte"><span>Padrão</span></label>
+        <label><input type="radio" name="fonte" value="g" data-pref="fonte"><span>Maior</span></label>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="lista-rotulo">Fundo e acessibilidade</h3>
+  <ul class="lista">
+    <li><label class="lista-item"><span class="icone" aria-hidden="true">wallpaper</span><span class="lista-texto"><span class="lista-titulo">Fundo animado</span><span class="lista-descricao">Uma das cenas em pixel art, sorteada a cada visita</span></span><input type="checkbox" class="interruptor" role="switch" data-pref-fundo></label></li>
+    <li><label class="lista-item"><span class="icone" aria-hidden="true">motion_photos_off</span><span class="lista-texto"><span class="lista-titulo">Reduzir animações</span><span class="lista-descricao">Desliga transições e rolagem suave</span></span><input type="checkbox" class="interruptor" role="switch" data-pref="movimento" data-ligado="reduzido" data-desligado="sistema"></label></li>
+    <li><button class="lista-item" type="button" data-restaurar-preferencias><span class="icone" aria-hidden="true">restart_alt</span><span class="lista-texto"><span class="lista-titulo">Restaurar padrões</span><span class="lista-descricao">Volta tema, paleta, densidade e texto ao padrão</span></span><span></span></button></li>
+  </ul>
+</dialog>
 </body>
-
 </html>
-

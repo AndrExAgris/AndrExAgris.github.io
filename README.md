@@ -1,36 +1,48 @@
-# AndrExAgris.github.io# Meu Site Pessoal
+# AndrExAgris.github.io
 
-Olá! Sou André de Campos. Este é o site que estou criando para aprender tecnologias web, como HTML, CSS, Flexbox e outras ferramentas.
+Versão pública do meu painel do servidor (repositório [`dashboard`](https://github.com/AndrExAgris/dashboard)), publicada em https://andrexagris.github.io/ para eu acessar algumas coisas de fora de casa.
 
-## Descrição do Projeto
+- **Início:** apresentação e contatos.
+- **Meus projetos:** os apps Android, os projetos na web e o que roda só no servidor de casa.
+- **Favoritos:** os mesmos do painel do servidor.
 
-O objetivo deste projeto é desenvolver um site com as seguintes páginas:
+## Como funciona
 
-- **Contatos**: Uma página para exibir informações de contato e redes sociais.
-- **Favoritos**: Uma página para listar meus favoritos organizados por categorias e subcategorias.
-- **Projeto Futuro**: Uma página dedicada a um projeto que ainda não foi decidido (e não sei se sera feito).
+Só arquivos estáticos, sem build: o GitHub Pages publica a `main` como está.
 
-## Tecnologias Utilizadas
+| Arquivo | O que é |
+| --- | --- |
+| `index.html` | as três abas (a apresentação e os projetos estão escritos direto aqui) |
+| `app.js` | abas pela âncora da URL, favoritos, fundo e configurações |
+| `painel.css` | estilos do site, a partir do `painel.css` do dashboard |
+| `brasa/` | cópia do design system Brasa do dashboard (no `base.css`, só a lista de ícones do Material Symbols foi aumentada) |
+| `dados/bookmarks.yaml` | cópia exata do `dados/bookmarks.yaml` do dashboard |
+| `imagens/fundos/` | as cenas em pixel art do fundo, as mesmas do dashboard |
 
-- **HTML**: Estruturação das páginas.
-- **CSS**: Estilização e layout, com ênfase no uso do Flexbox.
-- **JavaScript**: Funcionalidades dinâmicas do site. (Feito por IAs. Não achei JS interessante e usei o chat GPT e o DeepSeek para criar a o codigo e fazer ele funcionar com o que fiz.)
-- **js-yaml**: Biblioteca para manipulação de arquivos YAML (usada para gerenciar os bookmarks).
-- **Font Awesome**: Ícones para melhorar a apresentação visual dos elementos. 
+## Manter os favoritos iguais aos do servidor
 
-## Contribuição
+Depois de mudar os favoritos no dashboard:
 
-Este é um projeto pessoal e estou aberto a sugestões. Se você tiver ideias, encontrar algum problema ou quiser contribuir de alguma forma, sinta-se à vontade para abrir uma issue, enviar um pull request ou me contatar (principalmente se for para melhorar a aparencia da pagina, não sou um bom designer).
+```sh
+cp ~/code/dashboard/dados/bookmarks.yaml ~/code/AndrExAgris.github.io/dados/bookmarks.yaml
+```
+
+e faça commit e push aqui.
+
+## Testar localmente
+
+```sh
+python3 -m http.server 8000
+```
+
+e abra http://localhost:8000 (abrir o `index.html` direto do disco não carrega os favoritos).
 
 ## Créditos
 
-Este projeto utiliza recursos das seguintes fontes:
-
-- [Iconduck](https://iconduck.com/): Ícones gratuitos e de código aberto.
-- [Font Awesome](https://fontawesome.com/): Ícones escaláveis e vetoriais.
+- [Material Symbols](https://fonts.google.com/icons) (Apache 2.0) e fontes IBM Plex e Vollkorn (OFL), pelo Google Fonts.
+- [js-yaml](https://github.com/nodeca/js-yaml) (MIT), para ler os favoritos.
+- Ícone da baleia: [Iconduck](https://iconduck.com/).
 
 ## Licença
 
-Este projeto está licenciado sob a [GPL3](LICENSE).
-
-
+[GPL-3.0](LICENSE).
