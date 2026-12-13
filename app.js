@@ -27,7 +27,8 @@ function h(tag, props, ...filhos) {
     }
     return el;
 }
-const icone = (nome) => h('span', { class: 'icone', 'aria-hidden': 'true' }, nome);
+// Ícones Tabler embutidos (icones.js, gerado de ../OpenDesign por ferramentas/gerar_icones.py)
+const icone = (nome) => svgIcone(nome);
 
 const normalizar = (t) => String(t || '').toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[̀-ͯ]/g, '');
 
@@ -35,12 +36,12 @@ function mostrarAviso(painel, texto) {
     const alvo = $(`[data-aviso="${painel}"]`);
     alvo.replaceChildren();
     if (!texto) return;
-    alvo.append(h('div', { class: 'alerta', 'data-tipo': 'erro', role: 'status' },
-        icone('error'), h('div', null, h('p', null, texto))));
+    alvo.append(h('div', { class: 'aviso', 'data-tipo': 'erro', role: 'status' },
+        icone('alert-circle'), h('div', null, h('p', null, texto))));
 }
 
 function vazio(nomeIcone, titulo, texto) {
-    return h('div', { class: 'vazio' }, icone(nomeIcone), h('strong', null, titulo), texto ? h('p', { class: 'pequeno' }, texto) : null);
+    return h('div', { class: 'vazio' }, icone(nomeIcone), h('strong', null, titulo), texto ? h('p', null, texto) : null);
 }
 
 /* ---------- Abas ---------- */
@@ -87,11 +88,11 @@ function abrirTodos(itens, nomeLista) {
 function itemFavorito(item) {
     const img = h('img', { src: favicon(item.url), alt: '', loading: 'lazy' });
     img.addEventListener('error', () => { img.style.visibility = 'hidden'; }, { once: true });
-    return h('a', { class: 'fav', href: item.url, target: '_blank', rel: 'noopener noreferrer' },
+    return h('a', { class: 'st-fav', href: item.url, target: '_blank', rel: 'noopener noreferrer' },
         img,
         h('span', null,
-            h('span', { class: 'fav-titulo' }, item.title),
-            item.tags && item.tags.length ? h('span', { class: 'fav-tags' }, item.tags.join(', ')) : null));
+            h('span', { class: 'st-fav-titulo' }, item.title),
+            item.tags && item.tags.length ? h('span', { class: 'st-fav-tags' }, item.tags.join(', ')) : null));
 }
 
 let categorias = [];
@@ -118,18 +119,18 @@ function desenharFavoritos() {
         return;
     }
 
-    caixa.replaceChildren(...filtradas.map((cat) => h('section', { class: 'cartao categoria' },
+    caixa.replaceChildren(...filtradas.map((cat) => h('section', { class: 'painel st-categoria' },
         h('h2', null, cat.name),
-        cat.lists.map((l) => h('div', { class: 'lista-fav' },
-            h('div', { class: 'lista-fav-topo' },
+        cat.lists.map((l) => h('div', { class: 'st-lista-fav' },
+            h('div', { class: 'st-lista-fav-topo' },
                 h('h3', null, l.name),
                 h('button', {
-                    class: 'botao botao-fantasma botao-icone',
+                    class: 'botao botao-terciario botao-icone',
                     type: 'button',
                     title: `Abrir todos os links de ${l.name}`,
                     'aria-label': `Abrir todos os links de ${l.name}`,
                     onclick: () => abrirTodos(l.items, l.name)
-                }, icone('open_in_new'))),
+                }, icone('external-link'))),
             l.items.map(itemFavorito))))));
 }
 
@@ -143,7 +144,7 @@ async function carregarFavoritos() {
         mostrarAviso('favoritos', null);
         desenharFavoritos();
     } catch (e) {
-        caixa.replaceChildren(vazio('cloud_off', 'Não consegui carregar os favoritos', e.message));
+        caixa.replaceChildren(vazio('cloud-off', 'Não consegui carregar os favoritos', e.message));
     }
     caixa.removeAttribute('aria-busy');
 }
@@ -154,7 +155,7 @@ $('[data-busca="favoritos"]').addEventListener('input', () => {
     esperaBusca = setTimeout(desenharFavoritos, 150);
 });
 
-/* ---------- Fundo, tema e configurações ---------- */
+/* ---------- Fundo animado (opção do site; a Aparência é a do Open Design) ---------- */
 
 const FUNDOS = ['arvore_cachoeira', 'arvore_cidade', 'cachoeira', 'casinhas', 'castelo', 'cidade', 'pasto']
     .map((nome) => `imagens/fundos/${nome}.gif`);
@@ -168,7 +169,7 @@ function aplicarFundo() {
     const ligado = fundoLigado();
     document.documentElement.dataset.fundo = ligado ? 'sim' : 'nao';
     $('[data-pref-fundo]').checked = ligado;
-    const fundo = $('.fundo');
+    const fundo = $('.st-fundo');
     if (!ligado || fundo.style.backgroundImage) return;
     fundo.style.backgroundImage = `url("${FUNDOS[Math.floor(Math.random() * FUNDOS.length)]}")`;
 }
@@ -178,10 +179,6 @@ $('[data-pref-fundo]').addEventListener('change', (ev) => {
     aplicarFundo();
 });
 
-const dialogo = $('[data-config]');
-$('[data-abrir-config]').addEventListener('click', () => dialogo.showModal());
-$('[data-fechar-config]').addEventListener('click', () => dialogo.close());
-dialogo.addEventListener('click', (ev) => { if (ev.target === dialogo) dialogo.close(); });
 
 /* ---------- Início ---------- */
 
